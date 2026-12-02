@@ -1,20 +1,22 @@
 let nextEntry = 0
 export const routeChange = 'velore:navigate'
-export const checkoutPath = '/checkout'
-export const storyPath = '/our-story'
-export const journalPath = '/journal'
-export const contactPath = '/contact'
+export const homePath = import.meta.env.BASE_URL
+export const collectionsRoot = `${homePath}collections`
+export const checkoutPath = `${homePath}checkout`
+export const storyPath = `${homePath}our-story`
+export const journalPath = `${homePath}journal`
+export const contactPath = `${homePath}contact`
 
 export function articlePath(slug) {
   return `${journalPath}/${encodeURIComponent(slug)}`
 }
 
 export function collectionsPath(category) {
-  return category ? `/collections?category=${encodeURIComponent(category)}` : '/collections'
+  return category ? `${collectionsRoot}?category=${encodeURIComponent(category)}` : collectionsRoot
 }
 
 export function productPath(slug, category) {
-  const path = `/collections/${encodeURIComponent(slug)}`
+  const path = `${collectionsRoot}/${encodeURIComponent(slug)}`
   return category ? `${path}?category=${encodeURIComponent(category)}` : path
 }
 

@@ -3,12 +3,12 @@ import { ArrowUp } from 'lucide-react'
 import { collections } from '../data/collections.js'
 import useReducedMotion from '../hooks/useReducedMotion.js'
 import useShoppingBag from '../hooks/useShoppingBag.js'
-import { collectionsPath, contactPath, followRoute, journalPath, storyPath } from '../navigation.js'
+import { collectionsPath, contactPath, followRoute, homePath, journalPath, storyPath } from '../navigation.js'
 import '../styles/footer.css'
 
 const mark = `${import.meta.env.BASE_URL}images/brand/monogram.svg`
 const discover = [
-  { label: 'Home', href: '/' },
+  { label: 'Home', href: homePath },
   { label: 'Our Story', href: storyPath },
   { label: 'Journal', href: journalPath },
   { label: 'Contact', href: contactPath },
@@ -58,7 +58,7 @@ export default function SiteFooter({ lenisRef }) {
           variants={{ hidden: {}, still: {}, visible: { transition: { staggerChildren: 0.065 } } }}
         >
           <m.div className="footer-brand" variants={groupMotion}>
-            <a href="/" className="brand" aria-label="Veloré home" onClick={(event) => followRoute(event, backToTop)}>
+            <a href={homePath} className="brand" aria-label="Veloré home" onClick={(event) => followRoute(event, backToTop)}>
               <img src={mark} alt="" width="32" height="32" />
               <span>VELORÉ</span>
             </a>

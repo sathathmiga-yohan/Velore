@@ -25,3 +25,9 @@ The alpine landscape, transparent foreground, and four watch cutouts are origina
 The four watch prompts shared the same framing and lighting. Each called for a high-resolution photoreal editorial cutout on transparency, upright on its closed strap, with the crown visible on the right, warm sunlight from the upper right, cool blue fill from the left, and no legible brand name or cast shadow outside the silhouette.
 
 Cormorant Garamond and Manrope are bundled locally from Google Fonts. Their SIL Open Font Licenses are in `public/fonts/`.
+
+## GitHub Pages
+
+Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Push to `main` to run the deployment workflow for `https://sathathmiga-yohan.github.io/Velore/`.
+
+Use `npm run dev` for local development at `/`. To preview the production build, run `npm run build` followed by `npm run preview` and open `/Velore/`. The build generates `dist/404.html` so GitHub Pages can render direct visits to client-side routes at their original URLs. GitHub Pages serves those fallback documents with HTTP status 404.

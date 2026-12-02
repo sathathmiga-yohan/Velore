@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import SiteFooter from './components/SiteFooter.jsx'
 import { products } from './data/products.js'
-import { checkoutPath, contactPath, journalPath, routeChange, storyPath } from './navigation.js'
+import { checkoutPath, collectionsRoot, contactPath, homePath, journalPath, productPath, routeChange, storyPath } from './navigation.js'
 
 const HomePage = lazy(() => import('./pages/HomePage.jsx'))
 const CollectionsPage = lazy(() => import('./pages/CollectionsPage.jsx'))
@@ -13,7 +13,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 
 function readRoute() {
   return {
-    pathname: location.pathname.replace(/\/$/, '') || '/',
+    pathname: location.pathname === homePath ? homePath : location.pathname.replace(/\/$/, '') || homePath,
     search: location.search,
     entry: history.state?.veloreEntry ?? 'initial',
   }
@@ -64,15 +64,15 @@ export default function App() {
   const journalRoute = route.pathname === journalPath || route.pathname.startsWith(`${journalPath}/`)
   const storyRoute = route.pathname === storyPath
   const checkoutRoute = route.pathname === checkoutPath
-  const detailRoute = route.pathname.startsWith('/collections/')
+  const detailRoute = route.pathname.startsWith(`${collectionsRoot}/`)
   const product = detailRoute
-    ? products.find(({ slug }) => route.pathname === `/collections/${slug}`)
+    ? products.find(({ slug }) => route.pathname === productPath(slug))
     : undefined
 
   const pageTitle = contactRoute ? 'Contact — Veloré'
     : storyRoute ? 'Our Story — Veloré'
     : checkoutRoute ? 'Checkout — Veloré'
-      : route.pathname === '/collections' ? 'Collections — Veloré'
+      : route.pathname === collectionsRoot ? 'Collections — Veloré'
         : detailRoute ? `${product?.name ?? 'Timepiece not found'} — Veloré`
           : 'VELORÉ — Timeless Elegance'
   const focusId = checkoutRoute ? 'checkout-heading' : detailRoute ? 'product-heading' : null
@@ -88,7 +88,7 @@ export default function App() {
     page = <StoryPage focusHeading={route.position === 0} />
   } else if (checkoutRoute) {
     page = <CheckoutPage />
-  } else if (route.pathname === '/collections') {
+  } else if (route.pathname === collectionsRoot) {
     page = <CollectionsPage search={route.search} />
   } else if (detailRoute) {
     page = <ProductPage key={route.pathname} product={product} search={route.search} />

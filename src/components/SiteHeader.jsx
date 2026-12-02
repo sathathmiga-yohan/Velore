@@ -1,7 +1,7 @@
 import { ArrowUpRight, Menu, ShoppingBag, X } from 'lucide-react'
 import { useState } from 'react'
 import useShoppingBag from '../hooks/useShoppingBag.js'
-import { collectionsPath, contactPath, followRoute, journalPath, storyPath } from '../navigation.js'
+import { collectionsPath, contactPath, followRoute, homePath, journalPath, storyPath } from '../navigation.js'
 
 const mark = `${import.meta.env.BASE_URL}images/brand/monogram.svg`
 
@@ -15,7 +15,7 @@ export default function SiteHeader({ activePage = 'home', onHome, collectionHref
       setMenuOpen(false)
       event.currentTarget.querySelector('.menu-toggle')?.focus()
     }}>
-      <a className="brand nav-reveal" href="/" aria-label="Veloré home" onClick={(event) => {
+      <a className="brand nav-reveal" href={homePath} aria-label="Veloré home" onClick={(event) => {
         setMenuOpen(false)
         followRoute(event, onHome)
       }}>
@@ -35,7 +35,7 @@ export default function SiteHeader({ activePage = 'home', onHome, collectionHref
       <nav id="site-navigation" className="site-nav" data-open={menuOpen} aria-label="Main navigation">
         <a
           className={`nav-reveal${activePage === 'home' ? ' nav-active' : ''}`}
-          href="/"
+          href={homePath}
           aria-current={activePage === 'home' ? 'page' : undefined}
           onClick={(event) => {
             setMenuOpen(false)
