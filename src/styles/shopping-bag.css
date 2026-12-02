@@ -1,0 +1,134 @@
+html:has(.bag-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.bag-dialog {
+  --bag-gold: #d8b889;
+  --bag-ivory: #f2ede3;
+  --bag-muted: #bac1c6;
+  --bag-rule: rgb(245 241 232 / 16%);
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  background: transparent;
+  color: var(--bag-ivory);
+}
+.bag-dialog::backdrop { background: transparent; }
+.bag-layer, .bag-scrim { position: absolute; inset: 0; }
+.bag-scrim { background: rgb(3 9 16 / 66%); }
+.bag-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 29rem);
+  background: #101c29;
+  box-shadow: -1.35rem 0 4rem rgb(0 0 0 / 32%);
+}
+.bag-header, .bag-content, .bag-footer { padding-inline: clamp(1rem, 5vw, 1.8rem); }
+.bag-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: clamp(1rem, 4vw, 1.65rem);
+  border-bottom: 1px solid var(--bag-rule);
+}
+.bag-header h2, .bag-empty h3 { font: 500 clamp(2.05rem, 7vw, 2.85rem)/0.97 var(--serif); letter-spacing: -0.04em; }
+.bag-count { margin-top: 0.35rem; color: var(--bag-muted); font-size: 0.8rem; }
+.bag-close {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--bag-rule);
+}
+.bag-close:hover, .bag-quantity button:hover { color: var(--bag-gold); }
+
+.bag-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.bag-lines { padding-bottom: 0; }
+.bag-line {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.7rem 0.85rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--bag-rule);
+}
+.bag-line-photo {
+  width: 100%;
+  height: 5.2rem;
+  padding: 0.18rem;
+  object-fit: contain;
+  background: #25282e;
+}
+.bag-kicker {
+  color: var(--bag-gold);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.bag-line-info h3 { margin-top: 0.2rem; font: 500 1.36rem/1 var(--serif); }
+.bag-line-price, .bag-line-total { margin-top: 0.33rem; font-size: 0.73rem; font-variant-numeric: tabular-nums; }
+.bag-line-price, .bag-line-price span { color: var(--bag-muted); }
+.bag-line-total { color: var(--bag-gold); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.bag-line-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.6rem; margin-top: 0.55rem; }
+.bag-quantity { display: inline-flex; align-items: center; border: 1px solid var(--bag-rule); }
+.bag-quantity button {
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+}
+.bag-quantity-value { min-width: 1.35rem; padding-inline: 0.15rem; text-align: center; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+.bag-remove { min-height: 1.85rem; color: var(--bag-muted); font-size: 0.72rem; text-decoration: underline; text-underline-offset: 0.15em; }
+.bag-remove:hover { color: var(--bag-gold); }
+
+.bag-empty { display: grid; justify-items: start; gap: 0.8rem; padding-block: clamp(2rem, 7vw, 3.7rem); }
+.bag-empty > p { color: var(--bag-muted); font-size: 0.88rem; }
+.bag-empty .bag-primary { margin-top: 0.35rem; }
+
+.bag-footer {
+  padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--bag-rule);
+  background: #121f2d;
+}
+.bag-subtotal { display: flex; justify-content: space-between; gap: 0.65rem; font-size: 0.96rem; }
+.bag-subtotal strong { color: var(--bag-gold); text-align: right; overflow-wrap: anywhere; }
+.bag-price-note { margin-top: 0.32rem; color: var(--bag-muted); font-size: 0.72rem; }
+.bag-primary {
+  display: inline-flex;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--bag-gold);
+  color: #141719;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 200ms ease;
+}
+.bag-primary svg { transition: translate 220ms ease; }
+.bag-primary:hover { background: var(--bag-ivory); }
+.bag-primary:hover svg { translate: 2px -2px; }
+.bag-footer .bag-primary { width: 100%; margin-top: 0.8rem; }
+
+@media (max-width: 23rem) {
+  .bag-line { grid-template-columns: 3.65rem minmax(0, 1fr) minmax(0, 4.1rem); gap: 0.5rem 0.6rem; }
+  .bag-line-photo { height: 4.55rem; }
+  .bag-line-info h3 { font-size: 1.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bag-primary:hover svg { translate: none; }
+}

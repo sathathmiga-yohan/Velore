@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover the Veloré watch collections, from the rose-gold Heritage to the champagne-gold Limited." />
+    <link rel="icon" href="/images/brand/monogram.svg" type="image/svg+xml" />
+    <script>
+      if (location.pathname === '%BASE_URL%') {
+        for (const image of ['backgrounds/alpine-dusk.webp', 'watches/heritage.webp']) {
+          const preload = document.createElement('link')
+          preload.rel = 'preload'
+          preload.as = 'image'
+          preload.fetchPriority = 'high'
+          preload.href = '%BASE_URL%images/' + image
+          document.head.appendChild(preload)
+        }
+      }
+    </script>
+    <title>VELORÉ — Timeless Elegance</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
